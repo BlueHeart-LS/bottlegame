@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171640">
+    <title>Water Sort Puzzle</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Water Sort Puzzle game">
+      <section class="phone-frame">
+        <header class="top-bar">
+          <div class="coin-pill" aria-label="Coins">
+            <span aria-hidden="true">★</span>
+            <span id="coinCount">1000</span>
+          </div>
+          <button class="icon-button" id="settingsButton" type="button" aria-label="Open settings">⚙</button>
+        </header>
+
+        <div class="level-row">
+          <button class="small-action" id="restartButton" type="button" aria-label="Restart level">↻</button>
+          <h1 id="levelTitle">Level 1</h1>
+          <button class="small-action" id="nextButton" type="button" aria-label="Skip to next level">›</button>
+        </div>
+
+        <section class="game-area" aria-live="polite">
+          <div class="bottle-grid" id="bottleGrid"></div>
+        </section>
+
+        <footer class="bottom-toolbar" aria-label="Tools">
+          <button class="tool-button" id="undoButton" type="button">
+            <span class="tool-icon" aria-hidden="true">↶</span>
+            <span class="tool-label">Undo</span>
+          </button>
+          <button class="tool-button" id="hintButton" type="button">
+            <span class="tool-icon" aria-hidden="true">?</span>
+            <span class="tool-label">Hint</span>
+            <span class="tool-count" id="hintCount">3</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+
+    <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-card">
+        <h2 id="settingsTitle">Settings</h2>
+        <button class="modal-row" id="soundButton" type="button">Sound: ON</button>
+        <button class="modal-row" id="modalRestartButton" type="button">Restart Level</button>
+        <button class="modal-row close-row" id="closeSettingsButton" type="button">Close</button>
+      </div>
+    </div>
+
+    <div class="modal-backdrop hidden" id="completeModal" role="dialog" aria-modal="true" aria-labelledby="completeTitle">
+      <div class="modal-card complete-card">
+        <div class="sparkle" aria-hidden="true">★</div>
+        <h2 id="completeTitle">Level Complete</h2>
+        <p id="completeText">Nice sorting.</p>
+        <button class="modal-row primary-row" id="completeNextButton" type="button">Next Level</button>
+        <button class="modal-row" id="completeReplayButton" type="button">Replay</button>
+      </div>
+    </div>
+
+    <script src="js/levels.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+  </body>
+</html>

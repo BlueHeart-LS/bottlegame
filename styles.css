@@ -1,0 +1,461 @@
+:root {
+  --bg: #10123a;
+  --panel: rgba(38, 32, 91, 0.8);
+  --panel-strong: rgba(64, 45, 132, 0.95);
+  --line: rgba(255, 255, 255, 0.18);
+  --text: #fbfbff;
+  --muted: #c7c6f7;
+  --violet: #8f55ff;
+  --violet-dark: #5530b8;
+  --pink: #ff6fd8;
+  --gold: #ffd45d;
+  --danger: #ff5d7a;
+  --shadow: rgba(5, 7, 28, 0.45);
+  font-family: Inter, ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 18% 14%, rgba(255, 111, 216, 0.18), transparent 24%),
+    radial-gradient(circle at 84% 10%, rgba(102, 220, 255, 0.16), transparent 26%),
+    linear-gradient(180deg, #0c1234 0%, #171149 58%, #261050 100%);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.65) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.36) 0 1px, transparent 1.5px);
+  background-position: 18px 24px, 64px 92px;
+  background-size: 98px 116px, 132px 148px;
+  opacity: 0.38;
+  animation: starDrift 18s linear infinite;
+}
+
+button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.app-shell {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+
+.phone-frame {
+  width: min(100%, 460px);
+  min-height: min(100svh - 24px, 920px);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 12px;
+  padding: 18px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(28, 31, 83, 0.86), rgba(29, 17, 79, 0.88)),
+    radial-gradient(circle at 50% 42%, rgba(143, 85, 255, 0.16), transparent 46%);
+  box-shadow: 0 24px 70px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.top-bar,
+.level-row,
+.bottom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.coin-pill,
+.icon-button,
+.small-action,
+.tool-button,
+.modal-row {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, #a268ff, #6235c6);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.28), 0 8px 18px rgba(12, 8, 38, 0.24);
+}
+
+.coin-pill {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 800;
+}
+
+.coin-pill span:first-child {
+  color: var(--gold);
+  text-shadow: 0 0 8px rgba(255, 212, 93, 0.65);
+}
+
+.icon-button,
+.small-action {
+  width: 46px;
+  border-radius: 14px;
+  font-size: 22px;
+}
+
+.level-row h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}
+
+.game-area {
+  min-height: 360px;
+  display: grid;
+  align-items: center;
+  padding: 8px 0 4px;
+}
+
+.bottle-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 4), minmax(58px, 1fr));
+  justify-items: center;
+  align-items: end;
+  gap: clamp(18px, 4.2vw, 30px) clamp(10px, 3vw, 20px);
+  width: 100%;
+}
+
+.bottle-button {
+  width: clamp(64px, 17vw, 86px);
+  height: clamp(150px, 31svh, 190px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+  background: transparent;
+  border-radius: 22px;
+  position: relative;
+  transition: transform 190ms cubic-bezier(0.2, 1.4, 0.35, 1), filter 160ms ease;
+}
+
+.bottle-button.selected {
+  transform: translateY(-12px) scale(1.03);
+  filter: drop-shadow(0 0 14px rgba(255, 111, 216, 0.72));
+}
+
+.bottle-button.hint {
+  animation: hintPulse 900ms ease-in-out 2;
+}
+
+.bottle-button.invalid {
+  animation: shake 260ms ease;
+}
+
+.bottle-button.pouring-left {
+  transform: translateY(-10px) rotate(-12deg);
+}
+
+.bottle-button.pouring-right {
+  transform: translateY(-10px) rotate(12deg);
+}
+
+.bottle-button.complete-pop {
+  animation: bottleComplete 620ms cubic-bezier(0.18, 1.4, 0.28, 1) both;
+}
+
+.bottle {
+  width: 66%;
+  height: 86%;
+  position: relative;
+  border-radius: 0 0 24px 24px;
+  border: 3px solid rgba(225, 243, 255, 0.7);
+  border-top: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(137, 213, 255, 0.06) 38%, rgba(255, 255, 255, 0.22));
+  box-shadow:
+    inset 8px 0 12px rgba(255, 255, 255, 0.12),
+    inset -8px 0 14px rgba(28, 12, 83, 0.22),
+    0 12px 18px rgba(5, 7, 28, 0.24);
+}
+
+.bottle::before {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: -17px;
+  height: 19px;
+  border: 3px solid rgba(225, 243, 255, 0.75);
+  border-bottom: 0;
+  border-radius: 12px 12px 4px 4px;
+  background: rgba(117, 181, 255, 0.12);
+}
+
+.bottle::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  top: 10%;
+  width: 13%;
+  height: 72%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+  opacity: 0.55;
+  z-index: 3;
+}
+
+.liquid-stack {
+  position: absolute;
+  inset: 9px 7px 7px;
+  display: flex;
+  flex-direction: column-reverse;
+  overflow: hidden;
+  border-radius: 0 0 18px 18px;
+}
+
+.liquid-layer {
+  height: 25%;
+  flex: 0 0 25%;
+  background: var(--liquid);
+  box-shadow: inset 0 8px 10px rgba(255, 255, 255, 0.18), inset 0 -8px 10px rgba(0, 0, 0, 0.16);
+  animation: liquidSettle 340ms ease both;
+}
+
+.liquid-layer + .liquid-layer {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.bottom-toolbar {
+  padding: 10px;
+  border-radius: 22px;
+  background: rgba(16, 16, 53, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tool-button {
+  width: 48%;
+  min-height: 72px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  position: relative;
+  font-weight: 800;
+}
+
+.tool-icon {
+  font-size: 26px;
+  line-height: 1;
+}
+
+.tool-label {
+  font-size: 12px;
+}
+
+.tool-count {
+  position: absolute;
+  right: 8px;
+  top: 7px;
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  color: #2a174c;
+  background: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: rgba(5, 7, 28, 0.6);
+  backdrop-filter: blur(8px);
+  z-index: 20;
+}
+
+.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(100%, 340px);
+  padding: 22px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(54, 42, 126, 0.98), rgba(35, 24, 88, 0.98));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+.modal-card h2 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 26px;
+}
+
+.modal-card p {
+  margin: 0 0 16px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.modal-row {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 52px;
+  border-radius: 16px;
+  font-weight: 850;
+}
+
+.primary-row {
+  background: linear-gradient(180deg, #ff7adf, #7a42ec);
+}
+
+.close-row {
+  background: linear-gradient(180deg, #5f65b8, #3f3c8b);
+}
+
+.complete-card {
+  text-align: center;
+}
+
+.sparkle {
+  color: var(--gold);
+  font-size: 46px;
+  text-shadow: 0 0 18px rgba(255, 212, 93, 0.8);
+  animation: pop 700ms ease both;
+}
+
+.pour-stream {
+  position: fixed;
+  z-index: 14;
+  height: 9px;
+  border-radius: 999px;
+  pointer-events: none;
+  box-shadow: 0 0 14px currentColor, inset 0 2px rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  transform-origin: left center;
+  animation: pourStream 360ms ease-in-out both;
+}
+
+.confetti {
+  position: absolute;
+  z-index: 25;
+  width: 8px;
+  height: 14px;
+  border-radius: 3px;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+  animation: confettiFly 900ms cubic-bezier(0.18, 0.8, 0.26, 1) forwards;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-5px); }
+}
+
+@keyframes starDrift {
+  from { background-position: 18px 24px, 64px 92px; }
+  to { background-position: 116px 140px, 196px 240px; }
+}
+
+@keyframes hintPulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 212, 93, 0)); }
+  50% { transform: translateY(-10px); filter: drop-shadow(0 0 16px rgba(255, 212, 93, 0.9)); }
+}
+
+@keyframes liquidSettle {
+  0% { transform: translateY(12%); filter: brightness(1.24); }
+  100% { transform: translateY(0); filter: brightness(1); }
+}
+
+@keyframes pourStream {
+  0% { opacity: 0; transform: rotate(var(--angle, 0deg)) scaleX(0); }
+  18% { opacity: 0.95; }
+  70% { opacity: 0.95; transform: rotate(var(--angle, 0deg)) scaleX(1); }
+  100% { opacity: 0; transform: rotate(var(--angle, 0deg)) scaleX(1); }
+}
+
+@keyframes bottleComplete {
+  0% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(255, 212, 93, 0)); }
+  38% { transform: translateY(-18px) scale(1.08); filter: drop-shadow(0 0 18px rgba(255, 212, 93, 0.86)); }
+  68% { transform: translateY(3px) scale(0.98); }
+  100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 0 rgba(255, 212, 93, 0)); }
+}
+
+@keyframes confettiFly {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.7) rotate(0deg);
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(1) rotate(var(--spin));
+  }
+}
+
+@keyframes pop {
+  from { transform: scale(0.75); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 380px) {
+  .phone-frame {
+    padding-inline: 10px;
+    border-radius: 18px;
+  }
+
+  .bottle-grid {
+    gap: 14px 6px;
+  }
+
+  .bottle-button {
+    width: 60px;
+    height: 140px;
+  }
+
+  .tool-button {
+    min-height: 66px;
+  }
+}
